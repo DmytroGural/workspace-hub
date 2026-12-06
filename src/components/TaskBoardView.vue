@@ -44,7 +44,9 @@ const {
 </script>
 
 <template>
-  <div class="h-full overflow-x-auto p-6 bg-gray-100 flex gap-4">
+  <div
+    class="h-full overflow-x-auto p-3 sm:p-6 bg-gray-100 flex gap-3 sm:gap-4 snap-x snap-mandatory sm:snap-none"
+  >
     <section
       v-for="col in columns"
       :key="col.id"
@@ -53,7 +55,7 @@ const {
       @dragenter.prevent="handleDragOver($event, col.id, col.tasks.length)"
       @dragleave="handleDragLeave($event, col.id)"
       @drop.prevent="handleDrop($event, col.id, col.tasks)"
-      class="w-80 shrink-0 flex flex-col rounded-xl max-h-full border shadow-sm transition-colors"
+      class="w-[85vw] max-w-[320px] sm:w-80 sm:max-w-none shrink-0 snap-center flex flex-col rounded-xl max-h-full border shadow-sm transition-colors"
       :class="[
         col.topColor ? `border-t-4 ${col.topColor}` : '',
         dragOverColumnId === col.id

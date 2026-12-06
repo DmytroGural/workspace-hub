@@ -22,25 +22,26 @@ function handleGroupChange(event: Event) {
 
 <template>
   <div
-    class="px-6 py-3 border-b border-gray-100 flex items-center justify-between text-xs text-gray-500 bg-gray-50/50 shrink-0"
+    class="px-3 sm:px-6 py-2.5 sm:py-3 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 bg-gray-50/50 shrink-0"
   >
-    <div class="flex items-center gap-3">
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
       <button
         type="button"
         @click="emit('addTask')"
-        class="flex items-center gap-1.5 px-3 py-1 bg-modern-primary text-white font-semibold rounded-md hover:bg-modern-hover transition-colors"
+        class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 bg-modern-primary text-white font-semibold rounded-md hover:bg-modern-hover transition-colors"
       >
         <Plus class="w-3.5 h-3.5" />
         <span>Add Task</span>
       </button>
-      <span class="text-gray-300">|</span>
+      <span class="hidden sm:inline text-gray-300">|</span>
       <div class="flex items-center gap-1.5">
-        <ArrowUpDown class="w-3.5 h-3.5 text-gray-400" />
-        <span>Group by:</span>
+        <ArrowUpDown class="w-3.5 h-3.5 text-gray-400 shrink-0" />
+        <span class="hidden sm:inline">Group by:</span>
         <select
           :value="groupBy"
+          aria-label="Group tasks by"
           @change="handleGroupChange"
-          class="bg-white border border-gray-200 rounded px-2 py-0.5 text-gray-700 text-xs focus:outline-none focus:border-modern-primary font-medium"
+          class="bg-white border border-gray-200 rounded px-2 py-0.5 text-gray-700 text-xs focus:outline-none focus:border-modern-primary font-medium max-w-[170px] sm:max-w-none"
         >
           <option value="list">Lists / Sections</option>
           <option value="section">Smart Sections (Today / Upcoming / Overdue)</option>

@@ -22,11 +22,15 @@ function formatDue(dateStr: string | null): string {
 
 <template>
   <div class="bg-white rounded-xl border border-modern-border overflow-hidden shadow-sm">
-    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <Flame class="w-4 h-4 text-rose-500" />
-        <h3 class="text-sm font-bold text-gray-900">Urgent & Today's Action Items</h3>
-        <span class="text-xs px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold">
+    <div
+      class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 flex items-center justify-between gap-2"
+    >
+      <div class="flex items-center gap-2 min-w-0">
+        <Flame class="w-4 h-4 text-rose-500 shrink-0" />
+        <h3 class="text-sm font-bold text-gray-900 truncate">Urgent & Today's Action Items</h3>
+        <span
+          class="text-xs px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold shrink-0"
+        >
           {{ tasks.length }}
           urgent
         </span>
@@ -34,9 +38,10 @@ function formatDue(dateStr: string | null): string {
       <button
         type="button"
         @click="emit('viewAll')"
-        class="text-xs font-medium text-modern-primary hover:underline flex items-center gap-1"
+        class="text-xs font-medium text-modern-primary hover:underline flex items-center gap-1 shrink-0"
       >
-        <span>View all list</span>
+        <span class="hidden sm:inline">View all list</span>
+        <span class="sm:hidden">All</span>
         <ArrowUpRight class="w-3.5 h-3.5" />
       </button>
     </div>
@@ -54,7 +59,7 @@ function formatDue(dateStr: string | null): string {
         @click="emit('openTask', task.id)"
         @keydown.enter.prevent="emit('openTask', task.id)"
         @keydown.space.prevent="emit('openTask', task.id)"
-        class="px-6 py-3.5 hover:bg-gray-50 flex items-center justify-between gap-4 cursor-pointer transition-colors group"
+        class="px-4 sm:px-6 py-3.5 hover:bg-gray-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 cursor-pointer transition-colors group"
       >
         <div class="flex items-center gap-3.5 min-w-0 flex-1">
           <TaskCompleteButton

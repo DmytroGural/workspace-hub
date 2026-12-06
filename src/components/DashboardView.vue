@@ -46,10 +46,10 @@ const upcomingTasks = computed(() =>
 </script>
 
 <template>
-  <div class="h-full overflow-y-auto p-8 space-y-8 bg-modern-bg">
+  <div class="h-full overflow-y-auto p-4 sm:p-8 space-y-5 sm:space-y-8 bg-modern-bg">
     <!-- Welcome & Aggregation Banner -->
     <div
-      class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-2xl p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 border border-indigo-700/50"
+      class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 border border-indigo-700/50"
     >
       <div class="space-y-1.5 max-w-xl">
         <div
@@ -58,7 +58,9 @@ const upcomingTasks = computed(() =>
           <Sparkles class="w-4 h-4 text-amber-300" />
           <span>Cross-Board Intelligence</span>
         </div>
-        <h2 class="text-2xl font-bold tracking-tight text-white">Unified Workspace Dashboard</h2>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+          Unified Workspace Dashboard
+        </h2>
         <p class="text-xs text-indigo-200/90 leading-relaxed">
           Aggregating all your active tasks across
           <strong class="text-white">{{ visibleBoards.length }} boards / projects</strong>
@@ -71,7 +73,7 @@ const upcomingTasks = computed(() =>
 
       <!-- Quick stats summary widget -->
       <div
-        class="flex items-center gap-4 bg-white/10 backdrop-blur-md px-5 py-3.5 rounded-xl border border-white/10 shrink-0"
+        class="flex items-center justify-around md:justify-start gap-4 bg-white/10 backdrop-blur-md px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-white/10 shrink-0 w-full md:w-auto"
       >
         <div class="text-center">
           <div class="text-2xl font-extrabold text-white">{{ metrics.completionRate }}%</div>

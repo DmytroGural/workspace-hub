@@ -34,8 +34,14 @@ watch(
   },
 );
 
+function unassignAssignee(member: WorkspaceMember): void {
+  emit('toggleAssignee', member);
+}
+
 function toggleAssignee(member: WorkspaceMember): void {
   emit('toggleAssignee', member);
+
+  isPickerOpen.value = !isPickerOpen.value;
 }
 
 function isAssigned(memberId: string): boolean {
@@ -78,7 +84,7 @@ function isAssigned(memberId: string): boolean {
           <span class="truncate max-w-[140px]">{{ member.fullName }}</span>
           <button
             type="button"
-            @click="emit('toggleAssignee', member)"
+            @click="unassignAssignee(member)"
             :disabled="isSaving"
             class="text-gray-400 hover:text-gray-700 disabled:opacity-40"
             title="Unassign member"

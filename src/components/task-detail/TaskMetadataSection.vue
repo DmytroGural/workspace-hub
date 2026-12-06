@@ -146,9 +146,12 @@ function handleListChange() {
     />
 
     <!-- Due Date -->
-    <div v-if="showDue" class="grid grid-cols-3 items-center py-1">
+    <div
+      v-if="showDue"
+      class="grid grid-cols-[96px_1fr] sm:grid-cols-3 items-center gap-2 sm:gap-0 py-1"
+    >
       <span class="text-gray-400 font-medium">Due Date</span>
-      <div class="col-span-2">
+      <div class="sm:col-span-2">
         <input
           ref="dueInputRef"
           v-model="localDue"
@@ -161,9 +164,9 @@ function handleListChange() {
     </div>
 
     <!-- List / Stage (Move list) -->
-    <div class="grid grid-cols-3 items-center py-1">
+    <div class="grid grid-cols-[96px_1fr] sm:grid-cols-3 items-center gap-2 sm:gap-0 py-1">
       <span class="text-gray-400 font-medium">Board List</span>
-      <div class="col-span-2">
+      <div class="sm:col-span-2">
         <select
           v-model="localListId"
           :disabled="!capabilities.canMoveBetweenLists"
@@ -191,9 +194,12 @@ function handleListChange() {
     />
 
     <!-- Workspace Account (secondary) -->
-    <div v-if="showAccount" class="grid grid-cols-3 items-center py-1">
+    <div
+      v-if="showAccount"
+      class="grid grid-cols-[96px_1fr] sm:grid-cols-3 items-center gap-2 sm:gap-0 py-1"
+    >
       <span class="text-gray-400 font-medium">Account</span>
-      <div class="col-span-2 flex items-center gap-2">
+      <div class="sm:col-span-2 flex items-center gap-2 min-w-0">
         <span
           class="w-2 h-2 rounded-full shrink-0"
           :style="{ backgroundColor: task.accountColor }"
@@ -203,9 +209,12 @@ function handleListChange() {
     </div>
 
     <!-- Board / Project (secondary) -->
-    <div v-if="showBoard" class="grid grid-cols-3 items-center py-1">
+    <div
+      v-if="showBoard"
+      class="grid grid-cols-[96px_1fr] sm:grid-cols-3 items-center gap-2 sm:gap-0 py-1"
+    >
       <span class="text-gray-400 font-medium">Project / Board</span>
-      <div class="col-span-2 min-w-0">
+      <div class="sm:col-span-2 min-w-0">
         <a
           v-if="boardUrl"
           :href="boardUrl"

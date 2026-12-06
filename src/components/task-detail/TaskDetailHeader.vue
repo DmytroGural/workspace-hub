@@ -45,7 +45,7 @@ function confirmDelete() {
 
 <template>
   <div class="border-b border-gray-100 shrink-0 select-none bg-gray-50/50">
-    <div class="px-6 py-3.5 flex items-center justify-between gap-2">
+    <div class="px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2">
       <!-- Complete / Incomplete Button -->
       <button
         type="button"
@@ -134,7 +134,7 @@ function confirmDelete() {
     <!-- Delete confirmation bar -->
     <div
       v-if="confirmingDelete"
-      class="px-6 py-2.5 bg-rose-50 border-t border-rose-200 flex items-center justify-between gap-3 text-xs"
+      class="px-4 sm:px-6 py-2.5 bg-rose-50 border-t border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs"
     >
       <span class="font-medium text-rose-800">
         Delete this task permanently in {{ providerName }}? This cannot be undone.

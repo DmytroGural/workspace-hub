@@ -49,28 +49,33 @@ const gridRowsClass = computed(() =>
       @add-task="openCreateTask"
     />
 
-    <!-- Day of Week Headers -->
-    <div
-      class="grid grid-cols-7 border-b border-gray-200 text-center py-2 text-[11px] font-semibold text-gray-400 uppercase tracking-wider shrink-0"
-    >
-      <div v-for="weekday in CALENDAR_WEEKDAYS" :key="weekday">{{ weekday }}</div>
-    </div>
+    <!-- Horizontally scrollable calendar container on narrow mobile screens -->
+    <div class="flex-1 overflow-x-auto flex flex-col min-h-0">
+      <div class="min-w-[640px] sm:min-w-0 flex-1 flex flex-col min-h-0">
+        <!-- Day of Week Headers -->
+        <div
+          class="grid grid-cols-7 border-b border-gray-200 text-center py-2 text-[11px] font-semibold text-gray-400 uppercase tracking-wider shrink-0"
+        >
+          <div v-for="weekday in CALENDAR_WEEKDAYS" :key="weekday">{{ weekday }}</div>
+        </div>
 
-    <!-- Calendar Month Grid -->
-    <div
-      :class="[
-        'flex-1 grid grid-cols-7 border-b border-gray-200 overflow-hidden divide-x divide-gray-200',
-        gridRowsClass,
-      ]"
-    >
-      <TaskCalendarDayCell
-        v-for="cell in calendarDays"
-        :key="cell.dateString"
-        :day="cell"
-        :selected-task-id="selectedTaskId"
-        @open-task="openTask"
-        @toggle-complete="toggleTaskComplete"
-      />
+        <!-- Calendar Month Grid -->
+        <div
+          :class="[
+            'flex-1 grid grid-cols-7 border-b border-gray-200 overflow-hidden divide-x divide-gray-200',
+            gridRowsClass,
+          ]"
+        >
+          <TaskCalendarDayCell
+            v-for="cell in calendarDays"
+            :key="cell.dateString"
+            :day="cell"
+            :selected-task-id="selectedTaskId"
+            @open-task="openTask"
+            @toggle-complete="toggleTaskComplete"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>

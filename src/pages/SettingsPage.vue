@@ -59,7 +59,7 @@ async function saveEdit(
 </script>
 
 <template>
-  <div class="max-w-4xl mx-auto px-6 py-8 space-y-8">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-8">
     <SettingsHeader @back="router.push('/')" />
 
     <!-- Global Error Banner -->

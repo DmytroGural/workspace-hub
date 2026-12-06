@@ -136,12 +136,12 @@ function openFullSettings() {
     labelled-by="settings-modal-title"
     close-aria-label="Close settings dialog"
     backdrop-class="bg-black/50"
-    panel-class="max-w-4xl max-h-[92vh] flex flex-col"
+    panel-class="max-w-4xl"
     @close="closeModal"
   >
     <!-- Header -->
     <div
-      class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/70 shrink-0"
+      class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 flex items-center justify-between gap-2 bg-gray-50/70 shrink-0"
     >
       <div class="flex items-center gap-2.5">
         <div
@@ -172,7 +172,7 @@ function openFullSettings() {
     </div>
 
     <!-- Top Service Switcher -->
-    <div class="px-6 py-3 border-b border-gray-100 bg-white shrink-0 space-y-2">
+    <div class="px-4 sm:px-6 py-3 border-b border-gray-100 bg-white shrink-0 space-y-2">
       <div
         class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-500 uppercase tracking-wider"
       >
@@ -213,7 +213,7 @@ function openFullSettings() {
     </div>
 
     <!-- Scrollable Body: Service Instruction + Form -->
-    <div v-if="activeProvider" class="overflow-y-auto p-6">
+    <div v-if="activeProvider" class="overflow-y-auto p-4 sm:p-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         <div class="md:col-span-7">
           <component

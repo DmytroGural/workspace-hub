@@ -557,6 +557,11 @@ function handleFocusOut(event: FocusEvent) {
   padding-left: 1.25rem;
   margin: 0.25rem 0;
 }
+.lexical-editor-surface :deep(.lexical-checklist) {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0.25rem 0;
+}
 .lexical-editor-surface :deep(.lexical-li) {
   margin: 0.125rem 0;
 }

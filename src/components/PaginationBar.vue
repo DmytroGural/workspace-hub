@@ -57,23 +57,24 @@ function handleSizeChange(e: Event) {
 
 <template>
   <div
-    class="px-6 py-3 bg-white border-t border-gray-200 flex flex-wrap items-center justify-between gap-4 text-xs text-gray-600 select-none shrink-0"
+    class="px-3 sm:px-6 py-2.5 sm:py-3 bg-white border-t border-gray-200 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 text-xs text-gray-600 select-none shrink-0"
   >
     <!-- Left: Range summary & page size -->
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3 sm:gap-4">
       <span>
-        Showing
+        <span class="hidden sm:inline">Showing </span>
         <strong class="text-gray-900">{{ startItem }}–{{ endItem }}</strong>
         of
         <strong class="text-gray-900">{{ totalItems }}</strong>
-        tasks
+        <span class="hidden sm:inline"> tasks</span>
       </span>
 
       <div class="flex items-center gap-1.5">
-        <label for="pagination-page-size" class="text-gray-400">Per page:</label>
+        <label for="pagination-page-size" class="text-gray-400 hidden sm:inline">Per page:</label>
         <select
           id="pagination-page-size"
           :value="pageSize"
+          aria-label="Tasks per page"
           @change="handleSizeChange"
           class="bg-gray-50 border border-gray-200 rounded px-2 py-1 text-xs text-gray-800 focus:outline-none focus:border-modern-primary font-medium"
         >
@@ -91,7 +92,7 @@ function handleSizeChange(e: Event) {
         type="button"
         @click="goTo(1)"
         :disabled="currentPage <= 1"
-        class="p-1.5 rounded-md border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        class="hidden sm:inline-flex p-1.5 rounded-md border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         title="First page"
       >
         <ChevronsLeft class="w-3.5 h-3.5" />
@@ -107,7 +108,7 @@ function handleSizeChange(e: Event) {
       </button>
 
       <template v-for="(p, idx) in visiblePages" :key="idx">
-        <span v-if="p === '...'" class="px-2 text-gray-400">...</span>
+        <span v-if="p === '...'" class="px-1.5 sm:px-2 text-gray-400">...</span>
         <button
           v-else
           type="button"
@@ -136,7 +137,7 @@ function handleSizeChange(e: Event) {
         type="button"
         @click="goTo(totalPages)"
         :disabled="currentPage >= totalPages"
-        class="p-1.5 rounded-md border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        class="hidden sm:inline-flex p-1.5 rounded-md border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         title="Last page"
       >
         <ChevronsRight class="w-3.5 h-3.5" />

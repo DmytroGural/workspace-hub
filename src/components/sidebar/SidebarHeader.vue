@@ -1,6 +1,10 @@
 <script setup lang="ts">
-import { Github, Sparkles } from 'lucide-vue-next';
+import { Github, Sparkles, X } from 'lucide-vue-next';
 import { RouterLink } from 'vue-router';
+
+const emit = defineEmits<{
+  closeMobile: [];
+}>();
 </script>
 
 <template>
@@ -21,16 +25,26 @@ import { RouterLink } from 'vue-router';
         <div class="text-[11px] text-gray-400">Unified task workspace</div>
       </div>
     </RouterLink>
-    <a
-      href="https://github.com/DmytroGural/workspace-hub"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="p-1 rounded-md transition-colors text-gray-400 hover:text-white hover:bg-modern-sidebar-hover"
-      title="GitHub Repository"
-      aria-label="GitHub Repository"
-    >
-      <Github class="w-4 h-4" />
-    </a>
+    <div class="flex items-center gap-1">
+      <a
+        href="https://github.com/DmytroGural/workspace-hub"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="p-1.5 rounded-md transition-colors text-gray-400 hover:text-white hover:bg-modern-sidebar-hover"
+        title="GitHub Repository"
+        aria-label="GitHub Repository"
+      >
+        <Github class="w-4 h-4" />
+      </a>
+      <button
+        type="button"
+        aria-label="Close navigation menu"
+        @click="emit('closeMobile')"
+        class="lg:hidden p-1.5 rounded-md transition-colors text-gray-400 hover:text-white hover:bg-modern-sidebar-hover"
+      >
+        <X class="w-4 h-4" />
+      </button>
+    </div>
   </div>
 
   <!-- Quick Action: Create Task -->

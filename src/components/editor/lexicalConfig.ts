@@ -1,7 +1,12 @@
 import { CodeHighlightNode, CodeNode } from '@lexical/code';
 import { AutoLinkNode, LinkNode } from '@lexical/link';
 import { ListItemNode, ListNode } from '@lexical/list';
-import { type TextMatchTransformer, TRANSFORMERS, type Transformer } from '@lexical/markdown';
+import {
+  CHECK_LIST,
+  type TextMatchTransformer,
+  TRANSFORMERS,
+  type Transformer,
+} from '@lexical/markdown';
 import { HeadingNode, QuoteNode } from '@lexical/rich-text';
 import { $createImageNode, $isImageNode, ImageNode, isSafeImageSrc } from './ImageNode';
 import { MentionNode } from './MentionNode';
@@ -56,8 +61,12 @@ export const IMAGE_TRANSFORMER: TextMatchTransformer = {
   type: 'text-match',
 };
 
-// Place IMAGE_TRANSFORMER before LINK so `![alt](url)` renders as an image instead of a link
-export const MARKDOWN_TRANSFORMERS: Transformer[] = [IMAGE_TRANSFORMER, ...TRANSFORMERS];
+// Place CHECK_LIST before UNORDERED_LIST and IMAGE_TRANSFORMER before LINK
+export const MARKDOWN_TRANSFORMERS: Transformer[] = [
+  CHECK_LIST,
+  IMAGE_TRANSFORMER,
+  ...TRANSFORMERS,
+];
 
 export const EDITOR_THEME = {
   paragraph: 'lexical-paragraph',
@@ -70,6 +79,7 @@ export const EDITOR_THEME = {
   list: {
     ul: 'lexical-ul',
     ol: 'lexical-ol',
+    checklist: 'lexical-checklist',
     listitem: 'lexical-li',
     listitemChecked: 'lexical-li-checked',
     listitemUnchecked: 'lexical-li-unchecked',

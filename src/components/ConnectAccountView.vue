@@ -20,13 +20,15 @@ function openConnectModal() {
 </script>
 
 <template>
-  <div class="flex-1 h-full overflow-y-auto bg-modern-bg flex items-center justify-center p-6">
+  <div
+    class="flex-1 h-full overflow-y-auto bg-modern-bg flex items-center justify-center p-3 sm:p-6"
+  >
     <div
       class="max-w-xl w-full bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden"
     >
       <!-- Top Brand Banner -->
       <div
-        class="px-8 pt-8 pb-6 border-b border-gray-100 bg-gradient-to-br from-slate-50 via-white to-indigo-50/40"
+        class="px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6 border-b border-gray-100 bg-gradient-to-br from-slate-50 via-white to-indigo-50/40"
       >
         <div class="flex items-center gap-3 mb-4">
           <div
@@ -52,7 +54,7 @@ function openConnectModal() {
       </div>
 
       <!-- Features / Trust Info -->
-      <div class="p-8 space-y-6">
+      <div class="p-5 sm:p-8 space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200/80 space-y-1.5">
             <Layers class="w-4 h-4 text-indigo-600" />

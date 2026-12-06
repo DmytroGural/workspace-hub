@@ -29,7 +29,7 @@ useDismissibleLayer({
 </script>
 
 <template>
-  <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
     <button
       type="button"
       :class="['fixed inset-0 backdrop-blur-sm cursor-default border-0', backdropClass]"
@@ -41,7 +41,7 @@ useDismissibleLayer({
       aria-modal="true"
       :aria-labelledby="labelledBy"
       :class="[
-        'relative z-10 bg-white rounded-2xl w-full shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150',
+        'relative z-10 bg-white rounded-2xl w-full max-h-[92dvh] flex flex-col shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150',
         panelClass,
       ]"
     >

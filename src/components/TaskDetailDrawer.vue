@@ -304,10 +304,10 @@ async function handleDeleteTask() {
   <aside
     v-if="selectedTask"
     ref="drawerRef"
-    :style="{ width: `${drawerWidth}px`, maxWidth: '100%' }"
-    class="w-full bg-white border-l border-modern-border flex flex-col h-full shadow-2xl z-20 shrink-0 select-text absolute right-0"
+    :style="{ '--drawer-width': `${drawerWidth}px` }"
+    class="fixed inset-0 z-40 w-full md:absolute md:inset-y-0 md:left-auto md:right-0 md:z-20 md:w-[var(--drawer-width)] md:max-w-full bg-white md:border-l border-modern-border flex flex-col h-full shadow-2xl shrink-0 select-text"
   >
-    <!-- Left edge draggable resize handle -->
+    <!-- Left edge draggable resize handle (desktop only) -->
     <div
       role="separator"
       aria-orientation="vertical"
@@ -316,7 +316,7 @@ async function handleDeleteTask() {
       :aria-valuenow="drawerWidth"
       :aria-valuemin="MIN_DRAWER_WIDTH"
       title="Drag to resize, double-click to reset"
-      class="absolute left-0 top-0 bottom-0 w-3 -translate-x-1/2 cursor-col-resize z-30 flex items-center justify-center group focus:outline-none"
+      class="hidden md:flex absolute left-0 top-0 bottom-0 w-3 -translate-x-1/2 cursor-col-resize z-30 items-center justify-center group focus:outline-none"
       @mousedown="startResize"
       @dblclick="resetDrawerWidth"
       @keydown.left.prevent="stepDrawerWidth(20)"
@@ -348,7 +348,7 @@ async function handleDeleteTask() {
     />
 
     <!-- Scrollable Detail Body -->
-    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
       <div
         v-if="taskActionError"
         class="flex items-start gap-2 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs"

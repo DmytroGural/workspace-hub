@@ -9,6 +9,7 @@ export interface NewTaskInitialParams {
 export const useUIStore = defineStore('ui', () => {
   const isNewTaskModalOpen = ref(false);
   const isSettingsModalOpen = ref(false);
+  const isMobileSidebarOpen = ref(false);
   const newTaskInitialParams = ref<NewTaskInitialParams | null>(null);
 
   function openNewTaskModal(params?: NewTaskInitialParams | Event | null) {
@@ -17,6 +18,7 @@ export const useUIStore = defineStore('ui', () => {
     } else {
       newTaskInitialParams.value = (params as NewTaskInitialParams) || null;
     }
+    isMobileSidebarOpen.value = false;
     isNewTaskModalOpen.value = true;
   }
 
@@ -26,6 +28,7 @@ export const useUIStore = defineStore('ui', () => {
   }
 
   function openSettingsModal() {
+    isMobileSidebarOpen.value = false;
     isSettingsModalOpen.value = true;
   }
 
@@ -33,13 +36,29 @@ export const useUIStore = defineStore('ui', () => {
     isSettingsModalOpen.value = false;
   }
 
+  function openMobileSidebar() {
+    isMobileSidebarOpen.value = true;
+  }
+
+  function closeMobileSidebar() {
+    isMobileSidebarOpen.value = false;
+  }
+
+  function toggleMobileSidebar() {
+    isMobileSidebarOpen.value = !isMobileSidebarOpen.value;
+  }
+
   return {
     isNewTaskModalOpen,
     isSettingsModalOpen,
+    isMobileSidebarOpen,
     newTaskInitialParams,
     openNewTaskModal,
     closeNewTaskModal,
     openSettingsModal,
     closeSettingsModal,
+    openMobileSidebar,
+    closeMobileSidebar,
+    toggleMobileSidebar,
   };
 });

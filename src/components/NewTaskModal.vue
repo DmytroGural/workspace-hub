@@ -194,7 +194,9 @@ async function handleSubmit() {
     @close="closeNewTaskModal"
   >
     <!-- Modal Header -->
-    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+    <div
+      class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 flex items-center justify-between shrink-0"
+    >
       <div class="flex items-center gap-2">
         <div class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
           <Plus class="w-4 h-4" />
@@ -212,7 +214,10 @@ async function handleSubmit() {
     </div>
 
     <!-- Form Body -->
-    <form @submit.prevent="handleSubmit" class="p-6 space-y-4 text-xs">
+    <form
+      @submit.prevent="handleSubmit"
+      class="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto flex-1"
+    >
       <!-- Task Name -->
       <div>
         <label for="new-task-title" class="block font-semibold text-gray-700 mb-1"
@@ -230,7 +235,7 @@ async function handleSubmit() {
       </div>
 
       <!-- Board & List Selection -->
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label for="new-task-board" class="block font-semibold text-gray-700 mb-1"
             >Target Board / Project *</label

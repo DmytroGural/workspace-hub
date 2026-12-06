@@ -52,8 +52,14 @@ watch(
   },
 );
 
+function unassignLabel(lbl: TaskLabel) {
+  emit('toggleLabel', lbl);
+}
+
 function toggleLabel(lbl: TaskLabel) {
   emit('toggleLabel', lbl);
+
+  isPickerOpen.value = !isPickerOpen.value;
 }
 
 function isAttached(labelId: string): boolean {
@@ -100,7 +106,7 @@ function submitCreateLabel() {
           <span>{{ getLabelDisplayName(lbl) }}</span>
           <button
             type="button"
-            @click="emit('toggleLabel', lbl)"
+            @click="unassignLabel(lbl)"
             :disabled="isSaving"
             class="ml-0.5 hover:opacity-75 disabled:opacity-40"
             title="Remove label"

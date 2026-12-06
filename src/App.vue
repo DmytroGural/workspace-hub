@@ -25,11 +25,11 @@ const showOnboarding = computed(() => !hasAccounts.value && route.name !== 'sett
 </script>
 
 <template>
-  <div class="flex h-screen w-screen overflow-hidden bg-modern-bg">
+  <div class="flex h-dvh w-full overflow-hidden bg-modern-bg">
     <ConnectAccountView v-if="showOnboarding" />
 
     <template v-else>
-      <!-- Left Workspace Sidebar -->
+      <!-- Left Workspace Sidebar (fixed drawer on mobile, static on lg+) -->
       <Sidebar v-if="hasAccounts" />
 
       <!-- Main Workspace Area -->
@@ -40,13 +40,13 @@ const showOnboarding = computed(() => !hasAccounts.value && route.name !== 'sett
         <!-- Error banner if any -->
         <div
           v-if="errorMessage"
-          class="bg-rose-50 border-b border-rose-200 px-6 py-2 text-xs text-rose-700 flex items-center justify-between"
+          class="bg-rose-50 border-b border-rose-200 px-4 sm:px-6 py-2 text-xs text-rose-700 flex items-center justify-between gap-2"
         >
-          <span>{{ errorMessage }}</span>
+          <span class="min-w-0 break-words">{{ errorMessage }}</span>
           <button
             type="button"
             @click="errorMessage = null"
-            class="font-bold underline text-[11px]"
+            class="font-bold underline text-[11px] shrink-0"
           >
             Dismiss
           </button>
